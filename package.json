@@ -1,0 +1,19 @@
+{
+  "name": "dua-sap-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "check": "node --check server.js && node --check config.js && node --check db.js && node --check middleware/auth.js && node --check routes/auth.js && node --check setup-db.js",
+    "db:setup": "node setup-db.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.4"
+  }
+}
