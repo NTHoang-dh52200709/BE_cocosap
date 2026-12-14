@@ -1,0 +1,64 @@
+# Cấu hình triển khai backend lên Render (Blueprint).
+# Các biến có "sync: false" sẽ được Render hỏi giá trị khi tạo dịch vụ, không lưu trong repo.
+services:
+  - type: web
+    name: dua-sap-api
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      # ----- Database TiDB Cloud (MySQL, bắt buộc TLS) -----
+      - key: DB_SSL
+        value: "true"
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_NAME
+        value: dua_sap
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # ----- Địa chỉ được phép gọi API (website và trang quản trị trên Vercel, cách nhau bằng dấu phẩy) -----
+      - key: FRONTEND_ORIGIN
+        sync: false
+      # ----- Gửi email OTP và thông báo đơn hàng -----
+      # Render gói miễn phí chặn cổng SMTP, nên gửi mail qua API HTTPS của Brevo (BREVO_API_KEY).
+      # SMTP_FROM là địa chỉ người gửi đã xác minh trên Brevo, dạng: Dừa sáp Trà Vinh <email@gmail.com>
+      # Cách đang dùng: website trên Vercel gửi hộ mail (api/send-mail.js), vì Vercel không chặn cổng SMTP.
+      - key: MAIL_RELAY_URL
+        sync: false
+      - key: MAIL_RELAY_SECRET
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      # ----- Bán hàng -----
+      - key: SHIPPING_FEE
+        value: "30000"
+      - key: FREE_SHIPPING_FROM
+        value: "500000"
